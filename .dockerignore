@@ -1,0 +1,16 @@
+.dockerignore
+# Ignore the huge dataset
+New Plant Diseases Dataset(Augmented)/
+
+# Ignore Git files
+.git/
+.gitignore
+
+# Ignore Python cache
+__pycache__/
+
+# Ignore VS Code settings
+.vscode/
+
+# Ignore our trained model (we only need it copied, not in the context)
+plant_classifier.h5

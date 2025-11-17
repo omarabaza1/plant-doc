@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Classifier</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        h1 {
+            color: #2a8a44; /* A nice green */
+            margin-bottom: 1.5rem;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        input[type="file"] {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            width: 100%;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        input[type="file"]::file-selector-button {
+            display: none; /* Hide default button */
+        }
+        input[type="file"]:hover {
+            border-color: #2a8a44;
+        }
+        button {
+            background-color: #2a8a44;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #227038;
+        }
+        .result {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+        }
+        .result h2 {
+            color: #333;
+        }
+        .result span {
+            font-weight: 700;
+            color: #d9534f; /* A "danger" color for disease */
+        }
+        .result span.healthy {
+            color: #2a8a44; /* Green for healthy */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Plant-Doc Classifier</h1>
+        <p>Upload an image of a plant leaf to identify its health.</p>
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <input type="file" name="image" accept="image/*" required>
+            
+            <button type="submit">Classify</button>
+        </form>
+        
+        {% if prediction %}
+            <div class="result">
+                <h2>Prediction:</h2>
+                {% if "healthy" in prediction|lower %}
+                    <span class="healthy">{{ prediction }}</span>
+                {% else %}
+                    <span>{{ prediction }}</span>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
